@@ -1,0 +1,11 @@
+[Unit]
+Description=Niri active window monitor for Flux Polymath
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/niri_window_monitor.bash
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target

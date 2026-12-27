@@ -1,0 +1,11 @@
+[Unit]
+Description=Polymath process monitoring bridge
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/opt/polymath/waylandMonitors/waylandProcessMonitor/processMonitorBridge.sh
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
