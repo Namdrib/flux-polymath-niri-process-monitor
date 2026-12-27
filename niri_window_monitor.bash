@@ -62,6 +62,9 @@ update_active_window() {
     [ -z "${focused}" ] || [ "${focused}" = null ] && return
 
     # Format the payload according to what processMonitorBridge.sh expects
+		# TODO: processMonitorBridge.sh may or may not get updated so this doesn't
+		# need to happen
+		# Stripping spaces is idempotent, but formatting the JSON isn't
     payload="${focused// /}"
     payload=$(jq --null-input --compact-output --arg app "${focused}" '{process: $app}')
 
