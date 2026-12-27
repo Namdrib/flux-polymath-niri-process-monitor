@@ -48,3 +48,11 @@ systemctl --user daemon-reload
 systemctl --user enable --now polymath-process-monitor-bridge.service
 systemctl --user enable --now niri-window-monitor.service
 ```
+
+### Quickstart systemd service
+
+For convenience, a quickstart script has also been provided that does these steps
+
+```bash
+./quickstart.sh
+```
