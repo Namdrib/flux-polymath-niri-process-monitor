@@ -1,19 +1,23 @@
 # Flux Polymath Process Monitor (Niri)
 
-The main script in this repo allows Flux Polymath to monitor the running and focused windows in a Niri session. This in turn allows Polymath to automatically switch profiles based on the focused window.
+The main script in this repo monitors the running and focused windows in a Niri session, and passes this information to the Flux Polymath API. This in turn allows Polymath to automatically switch profiles based on the focused window.
 
-There are two main outputs:
+There are two main outputs of the script:
 1. The list of open windows
-    - This allows Polymath to prompt the user which windows should be used by which profiles
+    - This allows Polymath to prompt the user which windows should be associated with which profiles
 2. The active window
     - This is used to detect which profile to switch to when focused is changed
 
+Both of these are sent to the Polymath Wayland process monitor bridge via DBus. The process monitor bridge handles all upstream data flows from there
+
 ## Requirements
-- Niri is running as the session manager
-- A Flux Keyboard is connected
-- The accompanying software, Flux Polymath is installed
-- API access is enabled in Flux Polymath
-- The process monitor bridge is running (/opt/polymath/waylandMonitors/waylandProcessMonitor/processMonitorBridge.sh)
+- [Niri](https://github.com/niri-wm/niri) is running as the session manager
+- A [Flux Keyboard](https://fluxkeyboard.com/) is connected
+- The accompanying [Flux Polymath](https://fluxkeyboard.com/updates/) software is installed
+- [API access is enabled](https://fluxkeyboard.com/documentation/#flux-api) in Flux Polymath
+- [The Wayland process monitor bridge](https://github.com/FluxKeyboard/flux_api/blob/main/Examples/WaylandProcessMonitors/processMonitorBridge.sh) is running
+    - On Arch Linux and its derivatives, it is installed at `/opt/polymath/waylandMonitors/waylandProcessMonitor/processMonitorBridge.sh`
+    - Check your distribution for the correct installation location
     - For convenience, a systemd service file has also been provided to run this as a user service
 
 ## Running
