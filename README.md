@@ -1,4 +1,4 @@
-# Flux Polymath Process Monitor (Niri)
+# Flux Polymath Niri Process Monitor
 
 The main script in this repo monitors the running and focused windows in a Niri session, and passes this information to the Flux Polymath API. This in turn allows Polymath to automatically switch profiles based on the focused window.
 
@@ -33,7 +33,7 @@ You'll know if it works if the keyboard is able to automatically change the acti
 This runs in your terminal until you kill it
 
 ```bash
-bash niri_window_monitor.bash
+bash flux-polymath-niri-process-monitor.bash
 ```
 
 ### systemd service
@@ -42,15 +42,15 @@ This runs in the background on user login. It assumes the script is in ~/.local/
 
 ```bash
 mkdir -p ~/.local/bin
-cp niri_window_monitor.bash ~/.local/bin/
-chmod 0750 ~/.local/bin/niri_window_monitor.bash
+cp flux-polymath-niri-process-monitor.bash ~/.local/bin/
+chmod 0750 ~/.local/bin/flux-polymath-niri-process-monitor.bash
 
 mkdir -p ~/.config/systemd/user/
-ln -sfv "$(realpath niri-window-monitor.service)" ~/.config/systemd/user/
-ln -sfv "$(realpath polymath-process-monitor-bridge.service)" ~/.config/systemd/user/
+ln -sfv "$(realpath flux-polymath-niri-process-monitor.service)" ~/.config/systemd/user/
+ln -sfv "$(realpath flux-polymath-process-monitor-bridge.service)" ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now polymath-process-monitor-bridge.service
-systemctl --user enable --now niri-window-monitor.service
+systemctl --user enable --now flux-polymath-process-monitor-bridge.service
+systemctl --user enable --now flux-polymath-niri-process-monitor.service
 ```
 
 ### Quickstart systemd service

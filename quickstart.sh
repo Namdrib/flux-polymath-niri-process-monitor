@@ -2,14 +2,14 @@
 
 # Install the script
 mkdir -p ~/.local/bin
-cp niri_window_monitor.bash ~/.local/bin/
-chmod 0750 ~/.local/bin/niri_window_monitor.bash
+cp flux-polymath-niri-process-monitor.bash ~/.local/bin/
+chmod 0750 ~/.local/bin/flux-polymath-niri-process-monitor.bash
 
 # Install the systemd services
 mkdir -p ~/.config/systemd/user/
-ln -sfv "$(realpath niri-window-monitor.service)" ~/.config/systemd/user/
-ln -sfv "$(realpath polymath-process-monitor-bridge.service)" ~/.config/systemd/user/
+ln -sfv "$(realpath flux-polymath-niri-process-monitor.service)" ~/.config/systemd/user/
+ln -sfv "$(realpath flux-polymath-process-monitor-bridge.service)" ~/.config/systemd/user/
 
 systemctl --user daemon-reload
-systemctl --user enable --now polymath-process-monitor-bridge.service
-systemctl --user enable --now niri-window-monitor.service
+systemctl --user enable --now flux-polymath-process-monitor-bridge.service
+systemctl --user enable --now flux-polymath-niri-process-monitor.service
