@@ -6,7 +6,7 @@ There are two main outputs of the script:
 1. The list of open windows
     - This allows Polymath to prompt the user which windows should be associated with which profiles
 2. The active window
-    - This is used to detect which profile to switch to when focused is changed
+    - This is used to detect which profile to switch to when focus is changed
 
 Both of these are sent to the Polymath Wayland process monitor bridge via DBus. The process monitor bridge handles all upstream data flows from there
 
@@ -26,7 +26,7 @@ Once all requirements are satisfied, you can run this either as a standalone pro
 
 For anything useful to happen when this runs you should also set up profiles in Flux Polymath, and set them to have associated applications
 
-You'll know if it works if the keyboard is able to automatically change the active profile based on the focused window
+You'll know if it works if the keyboard is able to automatically switch the active profile based on the focused window
 
 ### Standalone process
 
