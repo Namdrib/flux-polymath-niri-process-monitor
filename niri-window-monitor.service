@@ -1,5 +1,6 @@
 [Unit]
 Description=Niri active window monitor for Flux Polymath
+ConditionEnvironment=NIRI_SOCKET
 After=graphical-session.target
 
 [Service]
