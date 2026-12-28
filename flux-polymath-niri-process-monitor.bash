@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 
 ################################################################################
-# Polymath process monitor for Niri (scrollable, tiling Wayland compositor)
+# Flux Polymath process monitor for Niri (scrollable, tiling Wayland compositor)
 # The main purpose is to allow for automatic profile detection on Niri
 #
 # On a high level, this script:

@@ -1,11 +1,11 @@
 [Unit]
-Description=Niri active window monitor for Flux Polymath
+Description=Flux Polymath Niri process monitor
 ConditionEnvironment=NIRI_SOCKET
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/bin/niri_window_monitor.bash
+ExecStart=%h/.local/bin/flux-polymath-niri-process-monitor.bash
 Restart=on-failure
 
 [Install]

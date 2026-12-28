@@ -1,5 +1,5 @@
 [Unit]
-Description=Polymath process monitoring bridge
+Description=Flux Polymath process monitor bridge
 After=graphical-session.target
 
 [Service]
